@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль | Rolex Invest</title>
+    <link rel="stylesheet" href="../assets/rolex-style.css">
+        <link rel="stylesheet" href="../assets/rolex-modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #101914 80%, #1e6b3a 100%);
+            color: #e6e8ec;
+            font-family: 'Montserrat', 'Playfair Display', serif;
+        }
+        .profile-main {
+            max-width: 1200px;
+            margin: 100px auto 0 auto;
+            padding: 32px 16px 0 16px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #bfa14b;
+            background: #fff;
+            box-shadow: 0 2px 8px #1e6b3a44;
+        }
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .profile-info h2 {
+            margin: 0;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #bfa14b;
+            font-family: 'Playfair Display', serif;
+        }
+        .profile-info .user-level {
+            color: #bfa14b;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .profile-info .user-date {
+            color: #e6e8ecbb;
+            font-size: 0.98rem;
+        }
+        .profile-balance {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            background: rgba(16,25,20,0.7);
+            border-radius: 28px;
+            box-shadow: 0 8px 48px #1e6b3a55, 0 2px 24px #bfa14b33;
+            padding: 32px 24px;
+            margin-bottom: 38px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .balance-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.25rem;
+            color: #e6e8ec;
+        }
+        .balance-item i {
+            color: #bfa14b;
+            font-size: 1.6rem;
+        }
+        .balance-actions {
+            display: flex;
+            gap: 18px;
+        }
+        .gold-btn {
+            background: linear-gradient(120deg, #1e6b3a 60%, #101914 100%);
+            color: #bfa14b;
+            border: none;
+            border-radius: 22px;
+            padding: 13px 38px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 16px #bfa14b33, 0 1px 6px #1e6b3a44;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(.4,2,.3,1);
+            text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;
+        }
+        .gold-btn:hover {
+            background: linear-gradient(120deg, #bfa14b 60%, #1e6b3a 100%);
+            color: #fffbe6;
+            box-shadow: 0 4px 32px #bfa14b77, 0 2px 12px #1e6b3a77;
+        }
+        .outline-btn {
+            background: transparent;
+            color: #bfa14b;
+            border: 2px solid #bfa14b;
+            border-radius: 22px;
+            padding: 13px 38px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(.4,2,.3,1);
+        }
+        .outline-btn:hover {
+            background: #bfa14b;
+            color: #101914;
+        }
+        .assets-section {
+            margin-bottom: 44px;
+        }
+        .assets-section h3 {
+            color: #bfa14b;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', serif;
+        }
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+        .asset-card {
+            background: linear-gradient(120deg, #101914 80%, #1e6b3a 100%);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px #1e6b3a55, 0 2px 12px #bfa14b33;
+            padding: 24px 18px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 180px;
+            color: #e6e8ec;
+            position: relative;
+            border: 1.5px solid #bfa14b;
+        }
+        .asset-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #bfa14b;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        .asset-info {
+            font-size: 1.02rem;
+            color: #e6e8ecbb;
+            margin-bottom: 6px;
+        }
+        .asset-actions {
+            margin-top: auto;
+            width: 100%;
+            display: flex;
+            gap: 10px;
+        }
+        .asset-btn {
+            background: linear-gradient(120deg, #1e6b3a 60%, #101914 100%);
+            color: #bfa14b;
+            border: none;
+            border-radius: 16px;
+            padding: 8px 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;
+        }
+        .asset-btn:hover {
+            background: linear-gradient(120deg, #bfa14b 60%, #1e6b3a 100%);
+            color: #fffbe6;
+        }
+        .asset-buy-btn {
+            background: transparent;
+            color: #bfa14b;
+            border: 2px solid #bfa14b;
+            border-radius: 16px;
+            padding: 8px 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .asset-buy-btn:hover {
+            background: #bfa14b;
+            color: #101914;
+        }
+        .transactions-section {
+            margin-bottom: 44px;
+        }
+        .transactions-section h3 {
+            color: #bfa14b;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', serif;
+        }
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #101a2e;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px #0A1A3A33;
+        }
+        .transactions-table th, .transactions-table td {
+            padding: 14px 10px;
+            text-align: left;
+        }
+        .transactions-table th {
+            background: #101914;
+            color: #bfa14b;
+            font-weight: 700;
+        }
+        .transactions-table tr:not(:last-child) {
+            border-bottom: 1px solid #1e6b3a;
+        }
+        .transactions-table td {
+            color: #e6e8ec;
+            font-size: 1.02rem;
+        }
+        .transactions-table .status-done {
+            color: #4caf50;
+            font-weight: 700;
+        }
+        .statistics-section {
+            margin-bottom: 44px;
+        }
+        .statistics-section h3 {
+            color: #bfa14b;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', serif;
+        }
+        .stats-cards {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: rgba(16,25,20,0.7);
+            border-radius: 18px;
+            padding: 18px 28px;
+            color: #e6e8ec;
+            min-width: 180px;
+            box-shadow: 0 2px 16px #bfa14b33;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .stat-card i {
+            color: #bfa14b;
+            font-size: 1.5rem;
+        }
+        .stat-value {
+            font-size: 1.18rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 0.98rem;
+            color: #e6e8ecbb;
+        }
+        .chart-container {
+            background: rgba(16,25,20,0.7);
+            border-radius: 22px;
+            padding: 24px 18px;
+            box-shadow: 0 2px 16px #bfa14b33;
+            margin-bottom: 0;
+        }
+        .footer {
+            background: rgba(16,25,20,0.7);
+            color: #e6e8ecbb;
+            padding: 24px 0 18px 0;
+            text-align: center;
+            font-size: 1rem;
+            margin-top: 60px;
+        }
+        .footer a {
+            color: #bfa14b;
+            margin: 0 18px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: #bfa14b;
+        }
+        @media (max-width: 900px) {
+            .profile-main { padding: 16px 2vw 0 2vw; }
+            .profile-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .profile-balance { flex-direction: column; gap: 18px; align-items: flex-start; }
+            .assets-grid { grid-template-columns: 1fr; }
+            .stats-cards { flex-direction: column; gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="rolex-header">
+        <div class="header-left">
+            <div class="rolex-logo">ROLEX</div>
+        </div>
+        <nav class="rolex-nav">
+            <a href="main.html" class="nav-link" id="dashboard-link">Главная</a>
+            <a href="collections.html" class="nav-link">Коллекции</a>
+            <a href="skills.html" class="nav-link">Мастерство</a>
+            <a href="heritage.html" class="nav-link">Наше наследие</a>
+            <a href="profile.html" class="nav-link active" id="profile-link">Профиль</a>
+        </nav>
+        <div class="user-box">
+            <div class="user-info-text">
+                <span id="user-nick" class="user-nick"></span>
+                <span id="user-status" class="user-status">Вы вошли</span>
+            </div>
+            <div class="user-avatar">
+                <img src="../assets/avatar-default.svg" alt="Аватар" class="avatar-img" />
+            </div>
+        </div>
+        <button class="settings-btn" title="Настройки" style="background: none; border: none; outline: none; cursor: pointer; position: absolute; top: 32px; right: 48px; z-index: 10;">
+            <span style="display: block; width: 38px; height: 38px; background: transparent;">
+                <svg width="38" height="38" viewBox="0 0 38 38">
+                    <rect y="9" width="38" height="4" rx="2" fill="#fff" />
+                    <rect y="17" width="38" height="4" rx="2" fill="#fff" />
+                    <rect y="25" width="38" height="4" rx="2" fill="#fff" />
+                </svg>
+            </span>
+        </button>
+        <div id="settings-menu" style="display:none; position:absolute; top:76px; right:48px; background:#101914ee; border-radius:14px; box-shadow:0 2px 16px #bfa14b33; padding:18px 28px; z-index:100; min-width:140px;">
+            <button id="history-btn" style="width:100%; background:linear-gradient(90deg,#1e6b3a 40%,#bfa14b 100%); color:#fffbe6; border:none; border-radius:8px; padding:10px 0; font-weight:700; font-size:1.08rem; cursor:pointer; margin-bottom:10px;">История баланса</button>
+            <button id="logout-btn" style="width:100%; background:linear-gradient(90deg,#bfa14b 40%,#1e6b3a 100%); color:#fffbe6; border:none; border-radius:8px; padding:10px 0; font-weight:700; font-size:1.08rem; cursor:pointer;">Выйти</button>
+        </div>
+    </header>
+    <main class="profile-main">
+        <section class="profile-header">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Аватар пользователя" class="profile-avatar">
+            <div class="profile-info">
+                <h2>Мой профиль</h2>
+                <div class="user-name" id="profile-nick"></div>
+                <div class="user-phone" id="profile-phone" style="color:#bfa14b;font-size:1.15rem;"></div>
+            </div>
+        </section>
+        <section class="profile-balance">
+            <div class="balance-item"><i class="fa-solid fa-wallet"></i> Баланс: <span id="profile-balance" style="color:#D4AF37;font-weight:700;">0.00 TJS</span></div>
+            <div class="balance-item"><i class="fa-solid fa-arrow-trend-up"></i> Доход за сегодня: <span id="profile-income" style="color:#4caf50;font-weight:700;">0</span></div>
+            <div class="balance-item"><i class="fa-solid fa-coins"></i> Общий доход: <span id="profile-total" style="color:#D4AF37;font-weight:700;">0</span></div>
+            <div class="balance-actions">
+                <button class="gold-btn"><i class="fa-solid fa-plus"></i> Пополнить баланс</button>
+                <button class="outline-btn"><i class="fa-solid fa-arrow-up-from-bracket"></i> Вывести средства</button>
+                <span id="wallet-action"></span>
+                        </div>
+                </section>
+
+                <!-- Модальное окно для пополнения -->
+                <div id="depositModal" class="modal-bg" style="display:none;">
+                    <div class="modal-box">
+                        <span class="close" id="closeDeposit" style="position:absolute;top:18px;right:28px;font-size:32px;cursor:pointer;">&times;</span>
+                        <h2 style="color:#bfa14b;">Пополнить баланс</h2>
+                        <p>Выберите способ пополнения:</p>
+                        <a href="pay-card.html" class="payment-method" style="text-decoration:none;" target="_blank"><i class="fa-solid fa-wallet"></i>Электронный кошелек</a>
+                        <p><small style="color:#bfa14b;">После выбора способа вы будете перенаправлены на безопасную страницу оплаты.</small></p>
+                    </div>
+                </div>
+                <!-- Модальное окно для вывода -->
+                <div id="withdrawModal" class="modal-bg" style="display:none;">
+                    <div class="modal-box">
+                        <span class="close" id="closeWithdraw" style="position:absolute;top:18px;right:28px;font-size:32px;cursor:pointer;">&times;</span>
+                        <h2 style="color:#bfa14b;">Вывести средства</h2>
+                        <form id="withdrawForm" class="modal-form">
+                            <label for="amount">Сумма для вывода:</label>
+                            <input type="number" id="amount" placeholder="Например, 1000" required>
+                            <label for="method">Способ вывода:</label>
+                            <select id="method" required>
+                                <option value="">Выберите...</option>
+                                <option value="card">На банковскую карту</option>
+                                <option value="crypto">На криптокошелек</option>
+                                <option value="wallet">На электронный кошелек</option>
+                            </select>
+                            <label for="wallet">Реквизиты (номер карты/кошелька):</label>
+                            <input type="text" id="wallet" placeholder="0000 0000 0000 0000" required>
+                            <button type="submit" class="submit-btn">Запросить вывод</button>
+                        </form>
+                        <p><small style="color:#bfa14b;">Обработка запроса занимает до 24 часов.</small></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="assets-section">
+            <h3><i class="fa-solid fa-briefcase"></i> Мои активы</h3>
+            <div class="assets-grid" id="assets-grid"></div>
+        </section>
+        <section class="transactions-section">
+            <!-- История операций удалена по запросу -->
+        </section>
+        <section class="statistics-section">
+            <div id="modal-bg" class="modal-bg" style="display:none;z-index:3000;">
+                <div class="modal-box" id="modal-content" style="max-width:420px;text-align:center;position:relative;">
+                    <span class="close" id="closeModal" style="position:absolute;top:18px;right:28px;font-size:32px;cursor:pointer;">&times;</span>
+                    <div id="modal-inner"></div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 32px; margin-bottom: 44px; justify-content: center; align-items: center;">
+                <button id="promo-btn" class="lux-btn">ПРОМОКОДИ</button>
+                <button id="referral-btn" class="lux-btn" style="background: linear-gradient(120deg, #bfa14b 60%, #1e6b3a 100%); color: #101914; border: none; border-radius: 22px; padding: 22px 0; font-weight: 700; font-size: 1.25rem; box-shadow: 0 2px 16px #bfa14b33, 0 1px 6px #1e6b3a44; cursor: pointer; transition: all 0.28s cubic-bezier(.4,2,.3,1); text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;">РЕФЕРАЛИ</button>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <a href="support.html">Поддержка</a> | <a href="rules.html">Правила</a> | <a href="privacy.html">Конфиденциальность</a>
+    </footer>
+        <!-- Классическая навигация: переходы по ссылкам, без SPA-логики -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Кнопка перехода к истории баланса
+document.addEventListener('DOMContentLoaded', function() {
+    var historyBtn = document.getElementById('history-btn');
+    if (historyBtn) {
+        historyBtn.onclick = function() {
+            window.location.href = 'history.html';
+        };
+    }
+});
+// Динамическое отображение ника и номера телефона
+document.addEventListener('DOMContentLoaded', function() {
+    let session = JSON.parse(localStorage.getItem('rolex_user')||'null');
+    if (session) {
+        document.getElementById('profile-nick').textContent = session.nickname || '';
+        document.getElementById('profile-phone').textContent = session.phone ? 'Номер: ' + session.phone : '';
+    }
+});
+// Открытие модального окна пополнения баланса
+document.addEventListener('DOMContentLoaded', function() {
+    const depositBtn = document.querySelector('.gold-btn');
+    const depositModal = document.getElementById('depositModal');
+    const closeDeposit = document.getElementById('closeDeposit');
+    if (depositBtn && depositModal) {
+        depositBtn.onclick = function() {
+            depositModal.style.display = 'flex';
+        };
+    }
+    if (closeDeposit && depositModal) {
+        closeDeposit.onclick = function() {
+            depositModal.style.display = 'none';
+        };
+    }
+    // Закрытие по клику вне модального окна
+    window.addEventListener('click', function(event) {
+        if (event.target === depositModal) {
+            depositModal.style.display = 'none';
+        }
+    });
+});
+// Только одна кнопка выхода: "Выйти" в меню настроек
+document.addEventListener('DOMContentLoaded', function() {
+    var logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+        logoutBtn.onclick = function() {
+            localStorage.removeItem('rolex_user');
+            localStorage.removeItem('auth');
+            window.location.href = 'rolex-index.html';
+        };
+    }
+    // Отключить другие способы выхода, если были
+    var settingsBtn = document.querySelector('.settings-btn');
+    var settingsMenu = document.getElementById('settings-menu');
+    if (settingsBtn && settingsMenu) {
+        settingsBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            settingsMenu.style.display = (settingsMenu.style.display === 'none' || settingsMenu.style.display === '') ? 'block' : 'none';
+        });
+        document.body.addEventListener('click', function(e) {
+            if (settingsMenu.style.display === 'block') settingsMenu.style.display = 'none';
+        });
+        settingsMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+});
+// Модальное окно для кнопок РЕФЕРАЛИ и ПРОМОКОДИ
+function showModal(contentHtml) {
+    document.getElementById('modal-inner').innerHTML = contentHtml;
+    document.getElementById('modal-bg').style.display = 'flex';
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const referralBtn = document.getElementById('referral-btn');
+    const promoBtn = document.getElementById('promo-btn');
+    const closeModal = document.getElementById('closeModal');
+    const modalBg = document.getElementById('modal-bg');
+    if(referralBtn) referralBtn.onclick = function() {
+        window.location.href = 'referrals.html';
+    };
+    if(promoBtn) promoBtn.onclick = function() {
+        showModal('<h2 style="color:#bfa14b;">Введите промокод</h2><form id="promoForm" style="margin:18px 0;"><input type="text" id="promoInput" placeholder="Промокод" style="padding:10px 18px;border-radius:8px;border:1.5px solid #bfa14b;font-size:1.1rem;margin-bottom:12px;width:80%;"><br><button type="submit" style="background:#1e6b3a;color:#fffbe6;padding:10px 28px;border-radius:12px;font-weight:700;font-size:1.08rem;border:none;cursor:pointer;">Активировать</button></form><div id="promoMsg" style="margin-top:10px;color:#bfa14b;font-weight:700;"></div>');
+        setTimeout(function() {
+            const promoForm = document.getElementById('promoForm');
+            if(promoForm) promoForm.onsubmit = function(e) {
+                e.preventDefault();
+                const code = document.getElementById('promoInput').value.trim();
+                if(code.length < 3) {
+                    document.getElementById('promoMsg').textContent = 'Введите корректный промокод!';
+                    return;
+                }
+                // Здесь можно добавить свою логику проверки промокода
+                document.getElementById('promoMsg').textContent = 'Промокод '+code+' не найден или уже использован.';
+            };
+        }, 100);
+    };
+    if(closeModal && modalBg) closeModal.onclick = function() { modalBg.style.display = 'none'; };
+    if(modalBg) modalBg.onclick = function(e) { if(e.target === modalBg) modalBg.style.display = 'none'; };
+});
+</script>
+<script>
+// Кнопка "Добавить кошелек" или отображение сохранённого кошелька
+function renderWalletAction() {
+    const walletAction = document.getElementById('wallet-action');
+    if (!walletAction) return;
+    let session = JSON.parse(localStorage.getItem('rolex_user')||'null');
+    let users = JSON.parse(localStorage.getItem('rolex_users')||'[]');
+    let user = session ? users.find(u=>u.phone===session.phone) : null;
+    if (user && user.wallet) {
+        let bankName = 'Dushanbe City';
+        let phone = user.wallet.phone || '';
+        walletAction.innerHTML = `<span style="display:inline-block;padding:10px 18px;background:rgba(191,161,75,0.12);border-radius:14px;color:#bfa14b;font-weight:700;margin-left:12px;"><i class='fa-solid fa-wallet'></i> ${bankName}: ${phone}</span>`;
+    } else {
+        walletAction.innerHTML = `<a href="save-card.html" class="gold-btn" style="margin-left:12px;"><i class='fa-solid fa-wallet'></i> Добавить кошелек</a>`;
+    }
+}
+document.addEventListener('DOMContentLoaded', renderWalletAction);
+
+// Модалки для пополнения и вывода
+document.addEventListener('DOMContentLoaded', function() {
+    // Кнопки
+    const depositBtn = document.querySelector('.gold-btn');
+    const withdrawBtn = document.querySelector('.outline-btn');
+    const depositModal = document.getElementById('depositModal');
+    const withdrawModal = document.getElementById('withdrawModal');
+    const closeDeposit = document.getElementById('closeDeposit');
+    if(withdrawBtn) withdrawBtn.onclick = function() {
+        const data = localStorage.getItem('userWallet');
+        const balanceEl = document.querySelector('.balance-item span');
+        let userBalance = 0;
+        if (balanceEl) {
+            const match = balanceEl.textContent.replace(/[^\d.,]/g, '').replace(',', '.');
+            userBalance = parseFloat(match);
+        }
+        if (!data) {
+            // Показать модалку с просьбой добавить кошелек
+            withdrawModal.style.display = 'flex';
+            withdrawModal.querySelector('.modal-box').innerHTML = `
+                <span class="close" id="closeWithdraw" style="position:absolute;top:18px;right:28px;font-size:32px;cursor:pointer;">&times;</span>
+                <h2 style="color:#bfa14b;">Сначала добавьте кошелек</h2>
+                <p style="margin:24px 0 18px 0;">Для вывода средств необходимо добавить электронный кошелек.</p>
+                <a href="save-card.html" class="gold-btn"><i class='fa-solid fa-wallet'></i> Добавить кошелек</a>
+            `;
+            setTimeout(() => {
+                const closeWithdraw = document.getElementById('closeWithdraw');
+                if(closeWithdraw) closeWithdraw.onclick = () => withdrawModal.style.display = 'none';
+            }, 100);
+        } else {
+            const wallet = JSON.parse(data);
+            withdrawModal.style.display = 'flex';
+            withdrawModal.querySelector('.modal-box').innerHTML = `
+                <span class="close" id="closeWithdraw" style="position:absolute;top:18px;right:28px;font-size:32px;cursor:pointer;">&times;</span>
+                <h2 style="color:#bfa14b;">Вывести средства</h2>
+                <form id="withdrawForm" class="modal-form">
+                    <label for="method">Банк</label>
+                    <select id="method" required>
+                        <option value="dushanbe">Dushanbe City</option>
+                    </select>
+                    <label for="wallet">Ваш номер кошелька</label>
+                    <input type="text" id="wallet" value="${wallet.phone || ''}" readonly>
+                    <label for="amount">Сумма для вывода (мин. 200 TJS):</label>
+                    <input type="number" id="amount" min="200" placeholder="Например, 1000" required>
+                    <button type="submit" class="submit-btn">Запросить вывод</button>
+                </form>
+                <p><small style="color:#bfa14b;">Обработка запроса занимает до 24 часов.</small></p>
+                <div class="modal-bg" id="successModal" style="display:none;z-index:3000;">
+                    <div class="modal-box" style="max-width:420px;text-align:center;">
+                        <div style="color:#4caf50;font-size:1.18rem;font-weight:700;margin-bottom:18px;">Ваш запрос принят!<br>Деньги автоматически поступят на ваш аккаунт.<br>Если средства не поступят в течение 4 часов, обратитесь в службу поддержки.</div>
+                        <button id="okBtn" class="pay-btn" style="width:180px;margin:0 auto;">ОК</button>
+                    </div>
+                </div>
+            `;
+            setTimeout(() => {
+                const closeWithdraw = document.getElementById('closeWithdraw');
+                if(closeWithdraw) closeWithdraw.onclick = () => withdrawModal.style.display = 'none';
+                // Обработка формы вывода
+                const withdrawForm = document.getElementById('withdrawForm');
+                if(withdrawForm) {
+                    withdrawForm.onsubmit = function(e) {
+                        e.preventDefault();
+                        const amount = parseFloat(document.getElementById('amount').value);
+                        if (isNaN(amount) || amount < 200) {
+                            alert('Минимальная сумма для вывода — 200 TJS');
+                            return;
+                        }
+                        if (amount > userBalance) {
+                            alert('Недостаточно средств на счету!');
+                            return;
+                        }
+                        // Списать сумму с баланса (визуально)
+                        if (balanceEl) {
+                            balanceEl.textContent = '$' + (userBalance - amount).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+                        }
+                        document.getElementById('successModal').style.display = 'flex';
+                        document.getElementById('okBtn').onclick = function() {
+                            withdrawModal.style.display = 'none';
+                            document.getElementById('successModal').style.display = 'none';
+                            window.location.href = 'profile.html';
+                        };
+                    };
+                }
+            }, 100);
+        }
+    };
+
+    if(closeDeposit) closeDeposit.onclick = () => depositModal.style.display = 'none';
+
+    // Закрытие по клику вне окна
+    window.addEventListener('click', function(event) {
+        if(event.target === depositModal) depositModal.style.display = 'none';
+        if(event.target === withdrawModal) withdrawModal.style.display = 'none';
+    });
+});
+</script>
+        <script>
+        // ...existing code...
+        </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const ctx = document.getElementById('balanceChart');
+        if (!ctx) {
+            console.error('Canvas balanceChart не найден');
+            return;
+        }
+        new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: Array.from({ length: 30 }, (_, i) => i + 1),
+                datasets: [{
+                    label: 'Баланс',
+                    data: [12000, 12100, 12180, 12200, 12280, 12300, 12380, 12400, 12420, 12450, 12480, 12500, 12520, 12540, 12560, 12580, 12600, 12620, 12640, 12660, 12680, 12700, 12720, 12740, 12760, 12780, 12800, 12820, 12840, 12860],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        display: false
+                    },
+                    y: {
+                        beginAtZero: false,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString() + ' ₽';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>

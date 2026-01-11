@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пополнение кошелька | Rolex Invest</title>
+    <link rel="stylesheet" href="../assets/rolex-style.css">
+    <link rel="stylesheet" href="../assets/rolex-modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #101914 80%, #1e6b3a 100%);
+            color: #e6e8ec;
+            font-family: 'Montserrat', 'Playfair Display', serif;
+            min-height: 100vh;
+        }
+        .pay-container {
+            max-width: 420px;
+            margin: 80px auto;
+            background: rgba(16,25,20,0.92);
+            border-radius: 22px;
+            box-shadow: 0 8px 48px #1e6b3a55, 0 2px 24px #bfa14b33;
+            padding: 38px 32px 32px 32px;
+        }
+        .pay-title {
+            color: #bfa14b;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .pay-form label {
+            color: #bfa14b;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .pay-form input, .pay-form select {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 9px;
+            border: 1.5px solid #22242a;
+            background: #23253a;
+            color: #e6e8ec;
+            font-size: 1.08rem;
+            margin-bottom: 18px;
+            font-family: inherit;
+        }
+        .pay-form input:focus, .pay-form select:focus {
+            border: 1.5px solid #bfa14b;
+            box-shadow: 0 2px 16px #bfa14b33;
+        }
+        .pay-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #1e6b3a 60%, #bfa14b 100%);
+            color: #fffbe6;
+            font-size: 1.18rem;
+            font-family: 'Montserrat', 'Playfair Display', serif;
+            font-weight: 700;
+            box-shadow: 0 4px 24px #bfa14b33, 0 2px 8px #1e6b3a44;
+            cursor: pointer;
+            transition: background 0.25s, box-shadow 0.25s, color 0.2s;
+            text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;
+        }
+        .pay-btn:hover {
+            background: linear-gradient(90deg, #bfa14b 60%, #1e6b3a 100%);
+            color: #101914;
+            box-shadow: 0 8px 32px #bfa14b77, 0 2px 12px #1e6b3a77;
+        }
+        .pay-note {
+            color: #bfa14b;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 1.02rem;
+        }
+        .admin-details {
+            background: rgba(191,161,75,0.08);
+            border-radius: 14px;
+            padding: 18px 16px;
+            margin-bottom: 18px;
+            color: #bfa14b;
+            font-size: 1.12rem;
+        }
+        .centered { text-align: center; }
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 18px 0 10px 0;
+        }
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        .file-upload label {
+            background: linear-gradient(90deg, #1e6b3a 60%, #bfa14b 100%);
+            color: #fffbe6;
+            padding: 12px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .file-upload label:hover {
+            background: linear-gradient(90deg, #bfa14b 60%, #1e6b3a 100%);
+            color: #101914;
+        }
+        .success-msg {
+            color: #4caf50;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+        <header class="rolex-header">
+            <div class="header-left">
+                <div class="rolex-logo">ROLEX</div>
+            </div>
+            <nav class="rolex-nav">
+                <a href="main.html" class="nav-link">Главная</a>
+                <a href="collections.html" class="nav-link">Коллекции</a>
+                <a href="skills.html" class="nav-link">Мастерство</a>
+                <a href="heritage.html" class="nav-link">Наше наследие</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+            </nav>
+            <div class="user-box"></div>
+        </header>
+    <div class="pay-container" id="step1">
+        <div class="pay-title">Пополнение кошелька</div>
+        <form class="pay-form" id="payForm">
+            <label>Ваш номер кошелька</label>
+            <input type="text" id="userWalletNum" readonly>
+            <label for="bank">Банк</label>
+            <select id="bank" required>
+                <option value="dushanbe">Dushanbe City</option>
+            </select>
+            <label for="amount">Сумма пополнения (мин. 200 TJS)</label>
+            <input type="number" id="amount" min="200" placeholder="Введите сумму" required>
+            <button type="submit" class="pay-btn">Оплатить</button>
+        </form>
+    </div>
+    <div class="pay-container" id="step2" style="display:none;">
+        <div class="pay-title" id="bankName">Dushanbe City</div>
+        <div class="admin-details">
+            <div>Реквизиты для перевода:</div>
+            <div id="adminWallet">5362 1234 5678 9012</div>
+        </div>
+        <div class="centered" style="margin-bottom:12px;">Сумма к оплате:</div>
+        <div class="centered" style="font-size:1.5rem;font-weight:700;margin-bottom:18px;" id="paySum">0.00 TJS</div>
+        <form id="checkForm">
+            <div class="file-upload">
+                <label for="checkFile"><i class="fa-solid fa-upload"></i> Загрузить или сфотографировать чек</label>
+                <input type="file" id="checkFile" accept="image/*" capture="environment" required>
+                <div id="fileName" style="color:#bfa14b;font-size:0.98rem;"></div>
+            </div>
+            <button type="submit" class="pay-btn">Отправить чек</button>
+        </form>
+        <div class="success-msg" id="successMsg" style="display:none;">Ваш запрос принят! Деньги автоматически поступят на ваш аккаунт. Если средства не поступят в течение 4 часов, обратитесь в службу поддержки.</div>
+        <div class="modal-bg" id="successModal" style="display:none;z-index:3000;">
+            <div class="modal-box" style="max-width:420px;text-align:center;">
+                <div style="color:#4caf50;font-size:1.18rem;font-weight:700;margin-bottom:18px;">Ваш запрос принят!<br>Деньги автоматически поступят на ваш аккаунт.<br>Если средства не поступят в течение 4 часов, обратитесь в службу поддержки.</div>
+                <button id="okBtn" class="pay-btn" style="width:180px;margin:0 auto;">ОК</button>
+            </div>
+        </div>
+    <script>
+    // Подставить номер кошелька пользователя
+    let session = JSON.parse(localStorage.getItem('rolex_user')||'null');
+    let users = JSON.parse(localStorage.getItem('rolex_users')||'[]');
+    let user = session ? users.find(u=>u.phone===session.phone) : null;
+    if(user && user.wallet) {
+        document.getElementById('userWalletNum').value = user.wallet.phone || '';
+    }
+    // Переход к шагу 2
+    let depositAmount = 0;
+    document.getElementById('payForm').onsubmit = function(e) {
+        e.preventDefault();
+        const amount = document.getElementById('amount').value;
+        if(+amount < 200) {
+            alert('Минимальная сумма пополнения — 200 TJS');
+            return;
+        }
+        depositAmount = +amount;
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+        document.getElementById('paySum').textContent = (+amount).toFixed(2) + ' TJS';
+    };
+    // Загрузка чека
+    document.getElementById('checkFile').onchange = function(e) {
+        const file = e.target.files[0];
+        document.getElementById('fileName').textContent = file ? file.name : '';
+    };
+    // Отправка чека (создание заявки на пополнение)
+    document.getElementById('checkForm').onsubmit = function(e) {
+        e.preventDefault();
+        // Получить текущего пользователя
+        let session = JSON.parse(localStorage.getItem('rolex_user')||'null');
+        if(!session) {
+            alert('Ошибка: пользователь не найден!');
+            return;
+        }
+        let users = JSON.parse(localStorage.getItem('rolex_users')||'[]');
+        let user = users.find(u=>u.phone===session.phone);
+        if(!user) {
+            alert('Ошибка: профиль не найден!');
+            return;
+        }
+        // Добавить заявку на пополнение
+        if(!user.deposits) user.deposits = [];
+        user.deposits.push({
+            amount: depositAmount,
+            status: 'ожидание',
+            date: new Date().toISOString()
+        });
+        // Добавить запись в историю операций
+        if(!user.transactions) user.transactions = [];
+        user.transactions.push({
+            date: new Date().toISOString(),
+            type: 'Пополнение баланса (заявка)',
+            amount: depositAmount,
+            status: 'ожидание'
+        });
+        // Сохранить
+        localStorage.setItem('rolex_users', JSON.stringify(users));
+        document.getElementById('successModal').style.display = 'flex';
+    };
+    // Кнопка ОК
+    document.getElementById('okBtn').onclick = function() {
+        window.location.href = 'profile.html';
+    };
+    </script>
+</body>
+</html>

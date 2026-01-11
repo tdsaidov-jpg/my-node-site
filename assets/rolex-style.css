@@ -1,0 +1,631 @@
+/* --- MOBILE IMPROVEMENTS 2026 --- */
+@media (max-width: 600px) {
+    .rolex-header {
+        flex-direction: column;
+        gap: 0;
+        height: auto;
+        min-height: 0;
+        padding: 2vw 1vw;
+        position: static;
+    }
+    .header-left, .user-box {
+        width: 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+        padding: 0 2vw;
+    }
+    .rolex-nav {
+        flex-wrap: wrap;
+        gap: 4px;
+        min-width: 0;
+        max-width: 100vw;
+        margin: 0;
+        justify-content: center;
+        font-size: 0.98rem;
+    }
+    .rolex-logo {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+    #logout-btn {
+        padding: 5px 8px;
+        font-size: 0.9rem;
+        height: 28px;
+    }
+    .user-box {
+        font-size: 0.9rem;
+        min-width: 0;
+        max-width: 100vw;
+        padding-right: 0;
+        margin-left: 0;
+    }
+    .rolex-products-grid {
+        padding: 0 2vw;
+        gap: 18px;
+        grid-template-columns: 1fr;
+    }
+    .rolex-product-card {
+        min-width: 0;
+        max-width: 98vw;
+        min-height: 320px;
+        padding: 18px 6px 18px 6px;
+        border-radius: 18px;
+    }
+    .product-img-placeholder img {
+        max-width: 90vw;
+        height: 90px;
+        border-radius: 10px;
+    }
+    .product-title {
+        font-size: 1.08rem;
+        margin-bottom: 8px;
+    }
+    .product-info {
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+    }
+    .product-term {
+        font-size: 0.98rem;
+        bottom: 8px;
+        padding-top: 6px;
+    }
+    .buy-btn {
+        width: 100%;
+        font-size: 1.08rem;
+        padding: 10px 0;
+        border-radius: 16px;
+        margin-top: 10px;
+    }
+    .center-auth-btns {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 18px;
+    }
+    .lux-btn {
+        width: 100%;
+        font-size: 1.08rem;
+        padding: 14px 0;
+        border-radius: 18px;
+    }
+    .dashboard-hero {
+        margin-top: 16vw;
+        padding-bottom: 60px;
+        min-height: 0;
+    }
+    .hero-glass {
+        padding: 18px 2vw 18px 2vw;
+        border-radius: 16px;
+    }
+    .rolex-watch-img {
+        width: 98vw;
+        max-width: 98vw;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+    .hero-text h1 {
+        font-size: 1.3rem;
+        margin-bottom: 6px;
+    }
+    .hero-text p {
+        font-size: 1rem;
+    }
+}
+/* ===== HEADER FIX ===== */
+
+.rolex-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+}
+
+.user-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/* ===== FIX SCROLL ===== */
+
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+#dashboard-root {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+/* Кнопка КУПИТЬ для карточек ROLEX */
+.buy-btn {
+    display: block;
+    margin: 18px auto 0 auto;
+    background: linear-gradient(120deg, #1e6b3a 60%, #101914 100%);
+    color: #bfa14b;
+    border: none;
+    border-radius: 22px;
+    padding: 13px 38px;
+        gap: 24px;
+        min-width: 0;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    box-shadow: 0 2px 16px #bfa14b33, 0 1px 6px #1e6b3a44;
+    transition: all 0.28s cubic-bezier(.4,2,.3,1);
+    filter: blur(0.1px) drop-shadow(0 1px 8px #bfa14b22);
+    cursor: not-allowed;
+        justify-content: flex-start;
+    text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;
+    opacity: 0.92;
+}
+.buy-btn:hover {
+    background: linear-gradient(120deg, #bfa14b 60%, #1e6b3a 100%);
+    color: #fffbe6;
+    box-shadow: 0 4px 32px #bfa14b77, 0 2px 12px #1e6b3a77;
+    transform: scale(1.06) translateY(-1px);
+    filter: blur(0.2px) drop-shadow(0 2px 16px #bfa14b55);
+}
+/* Rolex Product Cards Grid */
+.rolex-products-grid {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 32px;
+  margin: 40px auto 0;
+
+  gap: 36px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.rolex-products-4plus1 .rolex-product-card:nth-child(5) {
+    grid-column: 2 / span 2;
+    justify-self: center;
+}
+.center-card {
+    /* For extra centering if needed */
+}
+.rolex-product-card {
+    background: linear-gradient(120deg, #101914 80%, #1e6b3a 100%);
+    border-radius: 28px;
+    box-shadow: 0 8px 48px #1e6b3a55, 0 2px 24px #bfa14b33;
+    padding: 32px 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 240px;
+    max-width: 320px;
+    min-height: 420px;
+    position: relative;
+    color: #e6e8ec;
+    font-family: 'Montserrat', 'Playfair Display', serif;
+    transition: box-shadow 0.3s, transform 0.3s;
+    border: 1.5px solid #1e6b3a;
+}
+.rolex-product-card:hover {
+    box-shadow: 0 12px 64px #bfa14b77, 0 2px 32px #1e6b3a77;
+    transform: translateY(-6px) scale(1.03);
+}
+.product-img-placeholder {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(120deg, #1e6b3a 60%, #bfa14b 100%);
+    border-radius: 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fffbe6;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 2px 16px #bfa14b44;
+    text-shadow: 0 2px 12px #bfa14b44, 0 1px 0 #fff2;
+}
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #bfa14b;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-align: center;
+}
+.product-info {
+    font-size: 1.08rem;
+    color: #e6e8ec;
+    margin-bottom: 6px;
+    text-align: center;
+}
+.product-term {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 18px;
+    text-align: center;
+    font-size: 1.13rem;
+    color: #bfa14b;
+    font-family: 'Montserrat', 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    background: none;
+    padding-top: 12px;
+}
+/* Dashboard (Личный кабинет) */
+.dashboard-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  background: linear-gradient(120deg, #101914 70%, #1e6b3a 100%);
+  position: relative;
+
+  min-height: 100vh;      /* ⬅️ ВАЖНО */
+  padding-bottom: 200px; /* ⬅️ даёт место для нижних карточек */
+  margin-top: 70px;
+}
+.dashboard-glass {
+    position: relative;
+    background: rgba(16,25,20,0.7);
+    border-radius: 36px;
+    box-shadow: 0 8px 64px 0 #1e6b3a55, 0 2px 24px #bfa14b33;
+    padding: 60px 60px 40px 60px;
+    display: grid;
+    gap: 36px;
+    margin: 60px auto 60px auto;
+    width: 100%;
+    max-width: 1200px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(420px, auto);
+    letter-spacing: 1.2px;
+    text-shadow: 0 2px 24px #bfa14b55, 0 1px 0 #fff2;
+}
+.dashboard-status {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: #e6e8ec;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+}
+.dashboard-actions {
+    display: flex;
+    gap: 24px;
+    margin-top: 18px;
+}
+/* Luxury Auth Buttons */
+.center-auth-btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    margin-top: 38px;
+}
+.lux-btn {
+    background: linear-gradient(120deg, #1e6b3a 60%, #101914 100%);
+    color: #bfa14b;
+    border: none;
+    border-radius: 32px;
+    padding: 20px 54px;
+    font-size: 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    box-shadow: 0 4px 32px #bfa14b33, 0 2px 12px #1e6b3a44;
+    transition: all 0.35s cubic-bezier(.4,2,.3,1);
+    filter: blur(0.2px) drop-shadow(0 2px 16px #bfa14b22);
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 12px #bfa14b44, 0 1px 0 #fff2;
+}
+.lux-btn:hover {
+    background: linear-gradient(120deg, #bfa14b 60%, #1e6b3a 100%);
+    color: #fffbe6;
+    box-shadow: 0 8px 48px #bfa14b77, 0 2px 24px #1e6b3a77;
+    transform: scale(1.06) translateY(-2px);
+    filter: blur(0.5px) drop-shadow(0 4px 32px #bfa14b55);
+}
+/* Luxury ROLEX Website Styles */
+body {
+    margin: 0;
+    font-family: 'Montserrat', 'Playfair Display', serif;
+    background: #101914;
+    color: #e6e8ec;
+    min-height: 0;
+    overflow-x: hidden;
+}
+.rolex-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 0 8px 18px;
+    background: rgba(16,25,20,0.98);
+    box-shadow: 0 4px 32px 0 #0a2e1a55;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 100;
+    min-height: 56px;
+    height: 56px;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-left: 0;
+}
+.decorative-logo {
+    opacity: 0.18;
+    pointer-events: none;
+    user-select: none;
+    position: absolute;
+    left: 32px;
+    top: 18px;
+    font-size: 3.2rem;
+    font-family: 'Playfair Display', serif;
+    color: #1e6b3a;
+    letter-spacing: 8px;
+    text-shadow: 0 2px 24px #1e6b3a55, 0 1px 0 #fff2;
+    z-index: 1;
+}
+.rolex-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e6b3a;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 24px #1e6b3a55, 0 1px 0 #fff2;
+    filter: drop-shadow(0 2px 8px #bfa14b44);
+}
+.rolex-nav {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-left: 24px;
+}
+.nav-link {
+    color: #e6e8ec;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.13rem;
+    padding: 8px 18px;
+    border-radius: 10px;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    display: inline-block;
+    text-align: center;
+}
+.nav-link:hover, .nav-link.active {
+    background: rgba(30,107,58,0.18);
+    color: #bfa14b;
+    box-shadow: 0 2px 16px 0 #bfa14b33;
+}
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+    font-size: 1.08rem;
+    min-width: 120px;
+    text-align: right;
+}
+.user-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 1.02rem;
+    min-width: 120px;
+    text-align: right;
+    padding-right: 6px;
+    max-width: 340px;
+    overflow: visible;
+    white-space: normal;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(120deg, #ff0000 70%, #101914 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px #1e6b3a44;
+    border: 2px solid #bfa14b33;
+    margin-right: 2px;
+}
+.avatar-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #101914;
+    display: block;
+}
+.user-info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    max-width: 260px;
+    word-break: break-word;
+}
+.user-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 1.02rem;
+    min-width: 120px;
+    text-align: left;
+    padding-right: 0;
+    max-width: 340px;
+    overflow: visible;
+    white-space: normal;
+    margin-left: 18px;
+    flex-direction: row;
+}
+.user-status {
+    color: #bfa14b;
+    font-size: 0.82rem;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-top: 0px;
+    margin-left: 1px;
+    line-height: 1.1;
+}
+#logout-btn {
+    background: #1e6b3a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 12px #bfa14b33;
+    font-size: 1.02rem;
+    margin-right: 8px;
+    margin-left: 0;
+    height: 38px;
+    align-self: center;
+}
+#logout-btn:hover {
+    background: #bfa14b;
+    color: #1e6b3a;
+}
+.rolex-hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(120deg, #101914 70%, #1e6b3a 100%);
+    position: relative;
+    overflow: hidden;
+}
+.hero-glass {
+    position: relative;
+    background: rgba(16,25,20,0.7);
+    border-radius: 36px;
+    box-shadow: 0 8px 64px 0 #1e6b3a55, 0 2px 24px #bfa14b33;
+    padding: 60px 60px 40px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(8px) saturate(1.2);
+    animation: glassFadeIn 1.2s cubic-bezier(.4,2,.3,1);
+}
+@keyframes glassFadeIn {
+    0% { opacity: 0; transform: scale(0.95) translateY(60px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.rolex-watch-img {
+    width: 420px;
+    max-width: 90vw;
+    filter: drop-shadow(0 12px 64px #bfa14b88) blur(0.2px);
+    border-radius: 24px;
+.rolex-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 8px 18px;
+    background: rgba(16,25,20,0.98);
+    box-shadow: 0 4px 32px 0 #0a2e1a55;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 100;
+    min-height: 44px;
+    height: 44px;
+}
+    margin-bottom: 32px;
+    box-shadow: 0 4px 32px #1e6b3a44, 0 2px 12px #fff2;
+    transition: transform 1.2s cubic-bezier(.4,2,.3,1), filter 0.5s;
+    animation: watchPop 1.6s cubic-bezier(.4,2,.3,1);
+}
+@keyframes watchPop {
+    0% { transform: scale(0.92) rotate(-6deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.rolex-watch-img:hover {
+    transform: scale(1.03) rotate(-2deg);
+    filter: drop-shadow(0 16px 80px #bfa14baa) blur(0.2px);
+}
+.hero-light {
+    position: absolute;
+    top: 60px; left: 50%;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, #bfa14b55 0%, #1e6b3a00 80%);
+    filter: blur(32px);
+    transform: translateX(-50%);
+    z-index: 0;
+    pointer-events: none;
+    animation: lightGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes lightGlow {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+.hero-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 12px;
+}
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.7rem;
+    color: #bfa14b;
+    margin-bottom: 10px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 24px #bfa14b55, 0 1px 0 #fff2;
+}
+.hero-text p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    color: #e6e8ec;
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+}
+@media (max-width: 1200px) {
+    .rolex-header { padding: 6px 2px 6px 8px; min-height: 38px; height: 38px; }
+    .rolex-nav { gap: 10px; min-width: 200px; max-width: 400px; margin: 0 4px; }
+    .header-left { min-width: 80px; }
+    .user-box { min-width: 60px; max-width: 120px; font-size: 0.95rem; gap: 4px; }
+}
+@media (max-width: 900px) {
+    .rolex-header { padding: 3px 1vw 3px 4px; height: 32px; min-height: 32px; }
+    .rolex-nav { gap: 4px; min-width: 0; max-width: 100vw; margin: 0 1vw; }
+    .header-left { gap: 4px; min-width: 40px; }
+    .rolex-logo { font-size: 1.1rem; letter-spacing: 1px; }
+    #logout-btn { padding: 3px 6px; font-size: 0.9rem; height: 22px; }
+    .user-box { font-size: 0.9rem; min-width: 40px; max-width: 80px; gap: 2px; }
+}
+@media (max-width: 600px) {
+    .rolex-header { flex-direction: column; gap: 0; height: auto; min-height: 0; padding: 2vw 1vw; }
+    .header-left, .user-box { width: 100%; justify-content: flex-start; }
+    .rolex-nav { flex-wrap: wrap; gap: 4px; min-width: 0; max-width: 100vw; margin: 0; justify-content: center; }
+    .rolex-logo { font-size: 1.1rem; }
+    #logout-btn { padding: 5px 8px; font-size: 0.9rem; height: 28px; }
+    .user-box { font-size: 0.9rem; min-width: 0; }
+}

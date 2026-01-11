@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сохранение карты | Rolex Invest</title>
+    <link rel="stylesheet" href="../assets/rolex-style.css">
+    <link rel="stylesheet" href="../assets/rolex-modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #101914 80%, #1e6b3a 100%);
+            color: #e6e8ec;
+            font-family: 'Montserrat', 'Playfair Display', serif;
+            min-height: 100vh;
+        }
+        .save-card-container {
+            max-width: 420px;
+            margin: 80px auto;
+            background: rgba(16,25,20,0.92);
+            border-radius: 22px;
+            box-shadow: 0 8px 48px #1e6b3a55, 0 2px 24px #bfa14b33;
+            padding: 38px 32px 32px 32px;
+        }
+        .save-card-title {
+            color: #bfa14b;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .save-card-form label {
+            color: #bfa14b;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .save-card-form input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 9px;
+            border: 1.5px solid #22242a;
+            background: #23253a;
+            color: #e6e8ec;
+            font-size: 1.08rem;
+            margin-bottom: 18px;
+            font-family: inherit;
+        }
+        .save-card-form input:focus {
+            border: 1.5px solid #bfa14b;
+            box-shadow: 0 2px 16px #bfa14b33;
+        }
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #1e6b3a 60%, #bfa14b 100%);
+            color: #fffbe6;
+            font-size: 1.18rem;
+            font-family: 'Montserrat', 'Playfair Display', serif;
+            font-weight: 700;
+            box-shadow: 0 4px 24px #bfa14b33, 0 2px 8px #1e6b3a44;
+            cursor: pointer;
+            transition: background 0.25s, box-shadow 0.25s, color 0.2s;
+            text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;
+        }
+        .save-btn:hover {
+            background: linear-gradient(90deg, #bfa14b 60%, #1e6b3a 100%);
+            color: #101914;
+            box-shadow: 0 8px 32px #bfa14b77, 0 2px 12px #1e6b3a77;
+        }
+        .save-note {
+            color: #bfa14b;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 1.02rem;
+        }
+    </style>
+</head>
+<body>
+        <header class="rolex-header">
+            <div class="header-left">
+                <div class="rolex-logo">ROLEX</div>
+            </div>
+            <nav class="rolex-nav">
+                <a href="main.html" class="nav-link">Главная</a>
+                <a href="collections.html" class="nav-link">Коллекции</a>
+                <a href="skills.html" class="nav-link">Мастерство</a>
+                <a href="heritage.html" class="nav-link">Наше наследие</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+            </nav>
+            <div class="user-box"></div>
+        </header>
+    <div class="save-card-container">
+        <div class="save-card-title"><i class="fa-solid fa-wallet"></i> Сохранить кошелек</div>
+        <form class="save-card-form">
+            <label for="bank">Выберите банк</label>
+            <select id="bank" required style="margin-bottom:18px;">
+                <option value="dushanbe">Dushanbe City</option>
+            </select>
+            <label for="phone">Номер телефона</label>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">
+                <input type="text" value="+(992)" readonly style="width:80px;background:#23253a;color:#bfa14b;border:none;font-weight:700;pointer-events:none;">
+                <input type="text" id="phone" maxlength="9" pattern="[0-9]{9}" placeholder="XX XXX XX XX" required style="flex:1;">
+            </div>
+            <button type="submit" class="save-btn"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+        </form>
+        <div class="save-note">Данные кошелька будут сохранены только для быстрых пополнений.</div>
+    </div>
+    <script>
+    document.querySelector('.save-card-form').onsubmit = function(e) {
+        e.preventDefault();
+        const bank = document.getElementById('bank').value;
+        const phone = document.getElementById('phone').value;
+        if (!/^\d{9}$/.test(phone)) {
+            alert('Введите корректный номер телефона (9 цифр после +(992))');
+            return;
+        }
+        // Получить текущего пользователя
+        let session = JSON.parse(localStorage.getItem('rolex_user')||'null');
+        if(!session) {
+            alert('Ошибка: пользователь не найден!');
+            return;
+        }
+        let users = JSON.parse(localStorage.getItem('rolex_users')||'[]');
+        let user = users.find(u=>u.phone===session.phone);
+        if(!user) {
+            alert('Ошибка: профиль не найден!');
+            return;
+        }
+        user.wallet = { bank, phone: '+(992)' + phone };
+        localStorage.setItem('rolex_users', JSON.stringify(users));
+        alert('Кошелек сохранён! Теперь вы можете быстро пополнять баланс.');
+        window.location.href = 'pay-bank.html';
+    };
+    </script>
+</body>
+</html>

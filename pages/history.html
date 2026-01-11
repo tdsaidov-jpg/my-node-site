@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История баланса | Rolex Invest</title>
+    <link rel="stylesheet" href="../assets/rolex-style.css">
+    <link rel="stylesheet" href="../assets/rolex-modal.css">
+    <style>
+        body { background: #101914; color: #e6e8ec; font-family: 'Montserrat', 'Playfair Display', serif; }
+        .history-container { max-width: 900px; margin: 60px auto; background: rgba(16,25,20,0.92); border-radius: 22px; box-shadow: 0 8px 48px #1e6b3a55, 0 2px 24px #bfa14b33; padding: 38px 32px 32px 32px; }
+        h1 { color: #bfa14b; text-align: center; margin-bottom: 32px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+        th, td { padding: 12px 8px; text-align: left; }
+        th { background: #101914; color: #bfa14b; font-weight: 700; }
+        tr:not(:last-child) { border-bottom: 1px solid #1e6b3a; }
+        td { color: #e6e8ec; font-size: 1.02rem; }
+        .sum-pos { color: #4caf50; font-weight: 700; }
+        .sum-neg { color: #f44336; font-weight: 700; }
+        .status-done { color: #4caf50; font-weight: 700; }
+        .status-pending { color: #bfa14b; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <header class="rolex-header">
+        <div class="header-left"><div class="rolex-logo">ROLEX</div></div>
+        <nav class="rolex-nav">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="collections.html" class="nav-link">Коллекции</a>
+            <a href="skills.html" class="nav-link">Мастерство</a>
+            <a href="heritage.html" class="nav-link">Наше наследие</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+        </nav>
+        <div class="user-box"></div>
+    </header>
+    <div class="history-container">
+        <h1>История баланса</h1>
+        <table id="historyTable">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Тип операции</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="noHistory" style="text-align:center;color:#bfa14b;display:none;">Нет операций.</div>
+    </div>
+    <script>
+    function renderHistory() {
+        const session = JSON.parse(localStorage.getItem('rolex_user')||'null');
+        const users = JSON.parse(localStorage.getItem('rolex_users')||'[]');
+        const user = session ? users.find(u=>u.phone===session.phone) : null;
+        const tbody = document.querySelector('#historyTable tbody');
+        tbody.innerHTML = '';
+        let found = false;
+        if(user && user.transactions && user.transactions.length) {
+            user.transactions.forEach(tx => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${new Date(tx.date).toLocaleString()}</td>
+                    <td>${tx.type}</td>
+                    <td class="${tx.amount>=0?'sum-pos':'sum-neg'}">${tx.amount>=0?'+':''}${tx.amount} TJS</td>
+                    <td class="${tx.status==='завершено'?'status-done':'status-pending'}">${tx.status}</td>
+                `;
+                tbody.appendChild(tr);
+                found = true;
+            });
+        }
+        document.getElementById('noHistory').style.display = found ? 'none' : 'block';
+    }
+    document.addEventListener('DOMContentLoaded', renderHistory);
+    </script>
+</body>
+</html>

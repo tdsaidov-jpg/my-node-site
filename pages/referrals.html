@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реферали</title>
+    <link rel="stylesheet" href="../assets/rolex-style.css">
+    <link rel="stylesheet" href="../assets/rolex-modal.css">
+</head>
+<body style="min-height:100vh;background:radial-gradient(ellipse at 60% 0,#18281f 60%,#1e6b3a 100%,#bfa14b 180%);background-attachment:fixed;">
+    <header class="rolex-header">
+        <div class="header-left">
+            <div class="rolex-logo">ROLEX</div>
+        </div>
+        <nav class="rolex-nav">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="collections.html" class="nav-link">Коллекции</a>
+            <a href="skills.html" class="nav-link">Мастерство</a>
+            <a href="heritage.html" class="nav-link">Наше наследие</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+        </nav>
+    </header>
+    <main style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 64px;">
+        <h1 style="color:#bfa14b; font-family:'Playfair Display',serif; font-size:2.2rem; margin-bottom:32px; letter-spacing:1.5px;">Ваша реферальная ссылка</h1>
+        <div style="background:linear-gradient(120deg,#1e6b3a 60%,#bfa14b 100%);color:#fffbe6;padding:22px 32px;border-radius:18px;box-shadow:0 2px 16px #bfa14b33,0 1px 6px #1e6b3a44;font-size:1.18rem;max-width:90vw;word-break:break-all;margin-bottom:18px;" id="ref-link-box">
+            <span id="ref-link">https://example.com/register?ref=USER_ID</span>
+        </div>
+        <button id="copy-ref-link" style="background:#bfa14b;color:#101914;padding:12px 38px;border-radius:14px;font-weight:700;font-size:1.08rem;border:none;cursor:pointer;box-shadow:0 2px 16px #bfa14b33,0 1px 6px #1e6b3a44;margin-bottom:28px;transition:background 0.2s;">Скопировать ссылку</button>
+        <div style="color:#bfa14b;font-size:1.08rem;margin-top:18px;text-align:center;max-width:600px;">Пока нечего. Потом заполним.</div>
+    </main>
+    <footer class="footer">
+        <a href="support.html">Поддержка</a> | <a href="rules.html">Правила</a> | <a href="privacy.html">Конфиденциальность</a>
+    </footer>
+    <script>
+    // Генерация уникальной реферальной ссылки пользователя
+    document.addEventListener('DOMContentLoaded', function() {
+        // Пример: получаем userId из localStorage, как на profile.html
+        let user = localStorage.getItem('rolex_user');
+        let userId = '';
+        if(user) {
+            try {
+                userId = JSON.parse(user).phone || '';
+            } catch(e) {}
+        }
+        let refLink = window.location.origin + '/register?ref=' + encodeURIComponent(userId);
+        document.getElementById('ref-link').textContent = refLink;
+        // Копирование ссылки
+        document.getElementById('copy-ref-link').onclick = function() {
+            navigator.clipboard.writeText(refLink);
+            this.textContent = 'Скопировано!';
+            setTimeout(()=>{ this.textContent = 'Скопировать ссылку'; }, 1200);
+        };
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* --- MOBILE MODAL IMPROVEMENTS 2026 --- */
+@media (max-width: 600px) {
+    .modal-box {
+        min-width: 0;
+        width: 98vw;
+        max-width: 98vw;
+        padding: 18px 2vw 18px 2vw;
+        border-radius: 14px;
+    }
+    .modal-form {
+        width: 90vw;
+        min-width: 0;
+        padding: 0;
+    }
+    .modal-form input, .modal-form select {
+        font-size: 1rem;
+        padding: 10px 8px;
+        border-radius: 7px;
+    }
+    .modal-form button[type="submit"] {
+        font-size: 1rem;
+        padding: 10px 0;
+        border-radius: 7px;
+    }
+    .modal-tabs {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .modal-tabs button {
+        font-size: 1rem;
+        padding: 6px 10px;
+        border-radius: 6px;
+    }
+}
+/* Современные и богатые кнопки для пополнения */
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 0 15px 18px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #1e6b3a 60%, #bfa14b 100%);
+    color: #fffbe6;
+    font-size: 1.18rem;
+    font-family: 'Montserrat', 'Playfair Display', serif;
+    font-weight: 700;
+    box-shadow: 0 4px 24px #bfa14b33, 0 2px 8px #1e6b3a44;
+    cursor: pointer;
+    transition: background 0.25s, box-shadow 0.25s, color 0.2s;
+    text-shadow: 0 1px 8px #bfa14b44, 0 1px 0 #fff2;
+    letter-spacing: 0.02em;
+}
+.payment-method:hover {
+    background: linear-gradient(90deg, #bfa14b 60%, #1e6b3a 100%);
+    color: #101914;
+    box-shadow: 0 8px 32px #bfa14b77, 0 2px 12px #1e6b3a77;
+}
+.payment-method i {
+    font-size: 1.35em;
+    color: #fffbe6;
+    min-width: 28px;
+    text-shadow: 0 1px 8px #bfa14b44;
+}
+/* Модальные окна и уведомления для ROLEX luxury сайта */
+.modal-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(16,25,20,0.82);
+    backdrop-filter: blur(6px) saturate(1.1);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.7s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+}
+.modal-box {
+    background: linear-gradient(120deg, #101914 80%, #1e6b3a 100%);
+    border-radius: 24px;
+    box-shadow: 0 8px 64px 0 #1e6b3a55, 0 2px 24px #bfa14b33;
+    padding: 48px 36px 32px 36px;
+    min-width: 320px;
+    max-width: 98vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(8px) saturate(1.2);
+    animation: glassFadeIn 1.2s cubic-bezier(.4,2,.3,1);
+}
+@keyframes glassFadeIn {
+    0% { opacity: 0; transform: scale(0.95) translateY(60px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-tabs {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+.modal-tabs button {
+    background: none;
+    border: none;
+    color: #bfa14b;
+    font-size: 1.1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.modal-tabs button.active, .modal-tabs button:hover {
+    background: #bfa14b22;
+    color: #fff;
+}
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 260px;
+    margin: 0 auto;
+}
+.modal-form input, .modal-form select {
+    background: #23253a;
+    color: #e6e8ec;
+    border: 1.5px solid #22242a;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-size: 1.08rem;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px #bfa14b11;
+}
+.modal-form input:focus, .modal-form select:focus {
+    border: 1.5px solid #bfa14b;
+    box-shadow: 0 2px 16px #bfa14b33;
+}
+.modal-form button[type="submit"] {
+    background: linear-gradient(90deg, #1e6b3a 60%, #bfa14b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 0;
+    font-size: 1.13rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    margin-top: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 16px #bfa14b33;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.modal-form button[type="submit"]:hover {
+    background: linear-gradient(90deg, #bfa14b 60%, #1e6b3a 100%);
+    box-shadow: 0 4px 32px #bfa14b55;
+}
+.modal-msg {
+    min-height: 18px;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 2px;
+    font-family: 'Montserrat', sans-serif;
+}
